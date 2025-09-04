@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+
+<body>
+    <main>
+        <div class="login">
+            <h2>Login</h2>
+            <form action="/api/sessions/login" method="POST">
+                <div class="data"> 
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </div>
+
+            </form>
+            <a href="/register">¿No tienes cuenta? Registrate</a>
+        </div>
+
+    </main>
+</body>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("success")) {
+    Swal.fire({
+      icon: "success",
+      title: "¡Registro exitoso!",
+      text: "Ahora podés iniciar sesión 😃",
+      timer: 3000,
+      showConfirmButton: false
+    });
+  }
+  if (urlParams.get("error")) {
+    Swal.fire({
+      icon: "error",
+      title: "¡Error!",
+      text: "Usuario o Contraseña incorrectos❌",
+      timer: 3000,
+      showConfirmButton: false
+    });
+  }
+</script>
+</html>

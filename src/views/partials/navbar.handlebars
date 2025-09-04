@@ -1,0 +1,50 @@
+<div class="navbar">
+    <div>
+        <a href="/"><img src="/img/yesport_logo.jpg" alt="Logo"></a>
+
+
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Products</a></li>
+            <li>
+                {{#if isAdmin}}
+                <a href="/admin">admin</a>
+                {{/if}}
+            </li>
+            <li>
+                {{#if user}}
+                <a href="/profile">
+                    <p style="padding-left: 25px;"><i class="fa-solid fa-circle-user" title="Perfil"></i></p>
+                </a>
+                {{#if isGenericAdmin}}
+                <span style="color: white;">Bienvenido</span>
+
+                {{else}}
+                <span style="color: white;">Hola, {{user.first_name}}</span>
+                {{/if}}
+
+                {{/if}}
+            </li>
+            <li>
+               <a href="#"><p style="padding-left: 15px; "><i class="fa-solid fa-cart-shopping" style="font-size:30px;color:orangered" title="Car"></i></p>
+                </a> 
+            </li>
+            <li>
+                {{#if user}}
+
+                <a href="/api/sessions/logout"><img src="img/cerrar_sesion_2.png" alt="salir" title="Logout"></a>
+                {{else}}
+                <a href="/login">
+                    <p><i class="fa-regular fa-circle-user"></i></p>
+                </a>
+                {{/if}}
+
+            </li>
+
+        </ul>
+    </nav>
+
+</div>
+</nav>
